@@ -18,7 +18,27 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically load Google Fonts and expose them as CSS variables.
+
+- **Base font:** `Outfit` — used as the default sans-serif for the site.
+- **Secondary font:** `Noto Serif JP` — Japanese serif for headings or Japanese content.
+
+Usage examples:
+
+- Default body text already uses `Outfit`.
+- To use the Japanese serif in JSX:
+
+```tsx
+<h1 className="japanese-serif">日本語の見出し</h1>
+```
+
+- To use via CSS variable:
+
+```css
+.kicker { font-family: var(--font-serif-jp), serif; }
+```
+
+Fonts are loaded and optimized at build time by Next.js; you can adjust weights in `app/layout.tsx` if you need different variants.
 
 ## Learn More
 
